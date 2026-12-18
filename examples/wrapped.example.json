@@ -1,0 +1,47 @@
+{
+  "year": 2026,
+  "title": "Synthetic example — your AI year",
+  "sources": [
+    {
+      "label": "ChatGPT / Work",
+      "period": "Jan–Dec 2026, UTC",
+      "coverage": "Synthetic local export example; not a complete account history.",
+      "metrics": [{"label": "Visible conversations created", "value": 36}],
+      "series": [{"label": "Jan", "value": 5}, {"label": "Feb", "value": 7}, {"label": "Mar", "value": 24}],
+      "notes": ["Tokens not available in this export."]
+    },
+    {
+      "label": "Codex",
+      "period": "Oct–Dec 2026, UTC",
+      "coverage": "Fictional example with local logs only.",
+      "metrics": [{"label": "User-message events", "value": 42}, {"label": "Known-baseline token increments", "value": 140000}],
+      "notes": ["Not billed tokens. Unknown baselines excluded."]
+    },
+    {
+      "label": "GitHub",
+      "period": "Jan–Dec 2026, UTC",
+      "coverage": "Synthetic example: unique PR IDs from visible repos.",
+      "metrics": [{"label": "Opened pull requests", "value": 12}, {"label": "Merged pull requests", "value": 10}],
+      "notes": ["Merged PRs do not independently establish a deployment."]
+    },
+    {
+      "label": "Lovable",
+      "period": "Jan–Dec 2026, dashboard period",
+      "coverage": "Fictional figures entered from a hypothetical year snapshot.",
+      "metrics": [{"label": "Projects created", "value": 4}]
+    },
+    {
+      "label": "Sites, plugins & skills",
+      "period": "December 2026 snapshot",
+      "coverage": "Illustrative inventory only.",
+      "metrics": [{"label": "Owned sites visible", "value": 3}, {"label": "Skill invocation ranking", "value": "Not available"}]
+    }
+  ],
+  "profile": {
+    "headline": "The workflow builder",
+    "summary": "In this fictional year, an operations checklist became a tiny app. The same test records were used to validate both versions.",
+    "strengths": ["Turns a repeatable checklist into a clear set of requirements."],
+    "learning": ["Started testing with known-good samples before sharing a prototype."],
+    "next": ["Measure time to a verified result, not only the number of tool calls."]
+  }
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AI Wrapped · Aasta kokkuvõte</title>
+<style>
+:root{color-scheme:dark;--ink:#f7f3e9;--muted:#c0bacb;--stroke:#4e465a;--bg:#181321;--p:#dccbff;--lime:#d9ff7d}
+*{box-sizing:border-box}body{margin:0;background:#100e16;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+.shell{max-width:1180px;margin:auto;padding:0 clamp(16px,4vw,48px) 25px}.skip{position:absolute;z-index:4;top:8px;left:-1000px}.skip:focus{left:8px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:84px;flex-wrap:wrap;padding:16px 0}.brand{font-weight:850;letter-spacing:-.03em}.brand em{color:var(--lime);font-style:normal}.actions,.navrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button,.file{font:inherit;font-weight:700;color:var(--ink);border:1px solid var(--stroke);border-radius:100px;background:#24202e;padding:9px 16px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:hover,.file:hover{background:#393045}button:disabled{opacity:.48;cursor:default}:focus-visible{outline:2px solid var(--lime);outline-offset:4px}#main:focus{outline:none}.primary{background:var(--lime);border-color:var(--lime);color:#161e0a}.primary:hover{background:#ebffa8;color:#161e0a}.file input{position:absolute;width:1px;height:1px;opacity:0}.file:focus-within{outline:2px solid var(--lime);outline-offset:4px}.file:focus-visible{outline:2px solid var(--lime)}
+.status{font-size:.84rem;color:var(--muted);margin:0 0 12px;min-height:1.55em}.status[data-error=true]{color:#ffb7c8}
+.slide{isolation:isolate;position:relative;overflow:hidden;border:1px solid var(--stroke);border-radius:31px;min-height:500px;background:var(--bg);padding:clamp(23px,6vw,72px);overflow-wrap:anywhere}
+.slide[hidden]{display:none}.slide.active{animation:appear .31s cubic-bezier(.2,.8,.2,1) both}@keyframes appear{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{min-height:550px;background:#211637;display:grid;grid-template-columns:1.17fr 1fr;align-items:center;gap:12px}.hero h1{font-size:clamp(3.2rem,7.2vw,7.2rem);line-height:.91;margin:.18em 0;letter-spacing:-.087em;max-width:8.5ch}.hero .blurb{max-width:38ch;color:#e3daf5;font-size:clamp(1rem,1.8vw,1.22rem)}.hero .eyebrow{color:var(--lime)}.hero .tag{display:inline-flex;border:1px solid #82739c;border-radius:200px;padding:5px 13px;font-size:.81rem;margin-top:8px}.art{width:100%;height:auto;opacity:.96;max-width:490px;justify-self:center}
+.eyebrow{font-size:.84rem;text-transform:uppercase;letter-spacing:.15em;font-weight:800;color:var(--p);margin:0}.source h2,.profile h2,.audit h2{margin:.16em 0 .4em;font-size:clamp(2.2rem,6.2vw,5.3rem);line-height:.98;letter-spacing:-.071em}.source{--accent:#d9ff7d}.source.v1{--accent:#ffc8e7}.source.v2{--accent:#99d9ff}.source.v3{--accent:#ffd18d}.source .eyebrow,.source .value{color:var(--accent)}
+.scope{max-width:72ch;margin:0 0 1.15rem;color:var(--muted)}.scope strong{color:var(--ink)}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px;margin:18px 0 24px}.metric{border:1px solid var(--stroke);padding:16px 18px;border-radius:18px;background:#201b2b}.value{margin:0;font-size:clamp(1.43rem,4vw,3.8rem);font-weight:890;line-height:1.06;letter-spacing:-.061em;white-space:normal}.value.long{font-size:clamp(1.18rem,2.4vw,2.2rem);letter-spacing:-.027em}.mlabel{margin:4px 0 0;color:var(--ink);font-size:.95rem}.notes,details{margin-top:17px;border-top:1px solid var(--stroke);padding-top:12px;color:var(--muted)}summary{cursor:pointer;font-weight:750;color:var(--ink);min-height:30px}
+.series h3,.profile h3{margin:0 0 .45rem}.series-row{display:grid;grid-template-columns:minmax(5ch,1fr) minmax(40px,2fr) minmax(4ch,auto);align-items:center;gap:10px;margin:5px 0;font-size:.88rem}.track{height:8px;background:#453d51;border-radius:99px;overflow:hidden}.bar{height:100%;background:var(--accent);border-radius:99px}.series-val{text-align:right;font-variant-numeric:tabular-nums}.series{max-width:60ch;margin-top:17px}.caption{font-size:.83rem;color:var(--muted);margin:.5em 0}.profile{background:linear-gradient(135deg,#252041,#181522 70%)}.profile p,.audit p{max-width:70ch}.profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:25px}.profile-sub{border:1px solid var(--stroke);border-radius:16px;padding:16px;background:#201c2b}.profile-sub ul,.notes ul{margin:.4em 0 0;padding-left:1.1em}.profile-sub li+li,.notes li+li{margin-top:.35em}
+.audit-rows{display:grid;gap:8px;list-style:none;padding:0}.audit-rows li{padding:10px 14px;border:1px solid var(--stroke);border-radius:12px}.audit{background:#1b2017}.audit .eyebrow{color:var(--lime)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 0 10px;flex-wrap:wrap}.counter{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}.rail{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.rail button{font-size:.78rem;padding:3px;min-height:34px;width:34px}.rail button[aria-current=true]{background:var(--lime);border-color:var(--lime);color:#161e0a}.foot{font-size:.8rem;color:var(--muted);border-top:1px solid #3b3546;padding-top:.85rem;margin:.9rem 0 0}
+@media(max-width:680px){header{min-height:0}.hero{grid-template-columns:1fr;min-height:0}.art{max-width:245px;margin:0 auto}.slide{border-radius:21px;min-height:430px}.hero{min-height:0}.profile-grid{grid-template-columns:1fr}.actions button,.actions .file{padding-inline:12px}nav{justify-content:flex-start}.rail{width:100%}}
+@media(prefers-reduced-motion:reduce){.slide.active{animation:none}}
+@media print{ :root{color-scheme:light}body,.shell{background:white;color:#1b1721}.shell{max-width:none;padding:0}header,.status,nav,.foot,.skip{display:none!important}.slide,.slide[hidden]{display:block!important;background:white!important;color:#1b1721!important;min-height:0;box-shadow:none;border:0;border-bottom:1px solid #bbb;border-radius:0;padding:16mm 10mm;break-inside:avoid;animation:none!important}.hero{break-after:page}.hero .art{max-width:220px;float:right}.hero h1{font-size:48pt;max-width:none}.slide h2{font-size:32pt}.slide .eyebrow,.slide .scope,.slide .caption,.slide .value,.slide .mlabel,.slide .scope strong,.slide .blurb,.slide summary,.slide .notes{color:#262032!important}.metric,.profile-sub,.audit-rows li{border-color:#b3abba;background:white}.bar{background:#503d79}.track{background:#ddd}.value{font-size:22pt}.value.long{font-size:16pt}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Otse sisuni</a>
+<div class="shell">
+<header><div class="brand"><em>✳</em> AI Wrapped</div><div class="actions">
+<label class="file primary">Ava JSON-fail<input id="file" type="file" accept=".json,application/json" aria-label="Ava kohalik JSON-fail"></label>
+<button id="print" type="button">Prindi / PDF</button><button id="reset" type="button">Näidis</button>
+</div></header>
+<p id="status" class="status" role="status"></p>
+<main id="main" tabindex="-1"></main>
+<nav aria-label="Loo navigeerimine"><div class="navrow"><button id="prev" type="button" aria-label="Eelmine kaart">← Eelmine</button><button id="next" type="button" aria-label="Järgmine kaart">Järgmine →</button><span id="counter" class="counter" role="status"></span></div><div class="rail" id="rail" aria-label="Kaardid"></div></nav>
+<p class="foot">Faili loetakse ainult sinu brauseris. Midagi ei saadeta võrku ega salvestata püsivalt. Kõik kaardid tulevad PDF-i kaasa. Navigeeri nooleklahvidega.</p>
+</div>
+<template id="art"><svg class="art" viewBox="0 0 500 510" aria-hidden="true" focusable="false"><defs><linearGradient id="orb" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#aa79ff"/><stop offset=".54" stop-color="#f8a6e2"/><stop offset="1" stop-color="#f5d686"/></linearGradient><radialGradient id="dust"><stop stop-color="#64377e"/><stop offset="1" stop-color="#211637"/></radialGradient></defs><circle cx="250" cy="255" r="248" fill="url(#dust)"/><circle cx="250" cy="255" r="170" fill="none" stroke="#9580ad" stroke-dasharray="2 7"/><g transform="rotate(-27 250 255)" fill="none"><ellipse cx="250" cy="255" rx="226" ry="78" stroke="#d9ff7d" stroke-width="2"/><ellipse cx="250" cy="255" rx="227" ry="96" stroke="#c18dff" stroke-width="1"/><circle cx="251" cy="255" r="115" fill="url(#orb)" stroke="#ffd0ed" stroke-width="1"/><path d="M75 310Q250 406 435 315M28 257Q249 414 472 257M42 287Q254 439 458 287" stroke="#1f1437" stroke-width="2"/><circle cx="449" cy="220" r="10" fill="#d9ff7d"/><circle cx="75" cy="309" r="5" fill="#ffe2f7"/></g><path fill="#f3e9ff" d="M385 69l5 22 22 5-22 5-5 22-5-22-22-5 22-5zM100 388l4 14 14 4-14 3-4 14-3-14-14-3 14-4z"/><circle cx="142" cy="123" r="5" fill="#d9ff7d"/><circle cx="386" cy="407" r="8" fill="#f8a6e2"/></svg></template>
+<script>
+'use strict';
+const DEMO={year:2026,title:'Minu AI Wrapped',sources:[
+ {label:'AI-vestlused',period:'jaanuar–detsember 2026',coverage:'Väljamõeldud näidis. Üks konto, kolm näidiskuud.',metrics:[{label:'Vestlust',value:184},{label:'Aktiivset päeva',value:72},{label:'Sagedasim teema',value:'Õppematerjalid'}],series:[{label:'Oktoober',value:28},{label:'November',value:36},{label:'Detsember',value:45}],notes:['Sarjas on ainult kolm näidiskuud; aasta kogunäitu neist ei arvutata.']},
+ {label:'Kood ja tooted',period:'jaanuar–detsember 2026',coverage:'Väljamõeldud näidis. Loendurid näitavad eri asju.',metrics:[{label:'Projekti',value:8},{label:'Commit’i',value:312},{label:'Avaldatud demo',value:3}],notes:['Commit ei ole sama mis valmis funktsioon või juurutus.']},
+ {label:'Teadmised ja töövood',period:'2026',coverage:'Väljamõeldud näidis. Mõõdikud põhinevad teemakohastel failidel.',metrics:[{label:'Kontrollitud juhendit',value:14},{label:'Korduvkasutatavat töövoogu',value:5}]}],
+ profile:{headline:'Ideest töövõtteni',summary:'Sinu aasta läbiv joon oli ühekordsete katsetuste muutmine korduvkasutatavateks töövõteteks. See on näidistõlgendus, mitte mõõdik.',strengths:['Katsetad väikese näitega.','Jätad toimiva võtte järgmiseks korraks alles.'],learning:['Erista valmis mustand kontrollitud tulemusest.'],next:['Vali üks töövoog, mille mõju järgmisel aastal päriselt mõõta.']}};
+const $=id=>document.getElementById(id);
+function el(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n}
+function clean(x,max=400){return typeof x==='string'?x.trim().slice(0,max):''}
+function safeSet(x,max=20){return Array.isArray(x)?x.slice(0,max).map(a=>clean(a)).filter(Boolean):[]}
+function object(v){return v&&typeof v==='object'&&!Array.isArray(v)}
+function metricSet(x,series=false){return Array.isArray(x)?x.slice(0,series?24:32).filter(object).map(d=>({label:clean(d.label,110),value:typeof d.value==='number'&&Number.isFinite(d.value)?d.value:!series?clean(d.value,110):''})).filter(d=>d.label&&d.value!==''):[]}
+function normalize(input){
+ if(!object(input))throw new Error('Juurelement peab olema JSON-objekt.');
+ const one=!Array.isArray(input.sources)&&typeof input.label==='string';const rows=one?[input]:input.sources;
+ if(!Array.isArray(rows)||!rows.length)throw new Error('Lisa vähemalt üks allikas: sources või üks label/metrics objekt.');
+ if(rows.length>24)throw new Error('Ühes loos saab olla kuni 24 allikat.');
+ const year=input.year;
+ if(!one&&(!Number.isInteger(year)||year<1900||year>2200))throw new Error('Lisa neljakohaline arvuline aasta, näiteks 2026.');
+ const sources=rows.map((s,i)=>{if(!object(s)||!clean(s.label,100))throw new Error('Allikal '+(i+1)+' puudub nimi (label).');return {label:clean(s.label,100),period:clean(s.period,160),coverage:clean(s.coverage,380),metrics:metricSet(s.metrics),series:metricSet(s.series,true),notes:safeSet(s.notes)}});
+ const p=object(input.profile)?input.profile:null;
+ const profile=p?{headline:clean(p.headline,120),summary:clean(p.summary,800),strengths:safeSet(p.strengths),learning:safeSet(p.learning),next:safeSet(p.next)}:null;
+ return {year:Number.isInteger(year)&&year>=1900&&year<=2200?year:null,title:clean(input.title,120),sources,profile};
+}
+const fmt=new Intl.NumberFormat('et-EE',{maximumFractionDigits:8});const value=v=>typeof v==='number'?fmt.format(v):v;
+let page=0,slides=[],dots=[];
+function box(cls,label){const n=el('section','slide '+cls);n.setAttribute('aria-label',label);return n}
+function label(t){return el('p','eyebrow',t)}
+function list(values){const n=el('ul');for(const v of values)n.append(el('li',null,v));return n}
+function addScope(s,target){const scope=el('p','scope');scope.append(el('strong',null,(s.period||'Periood märkimata')+'. '),document.createTextNode(s.coverage||'Andmete katvus märkimata.'));target.append(scope)}
+function render(data,demo=false){
+ const main=$('main');main.replaceChildren();$('rail').replaceChildren();slides=[];dots=[];
+ const hero=box('hero','Avakaart'), copy=el('div');const title=data.title||'Minu AI Wrapped';
+ document.title=title+(data.year?' · '+data.year:'');
+ copy.append(label('Aasta kokkuvõte '+(data.year||'· periood allikatel')),el('h1',null,title),el('p','blurb','Aasta AI-töö ühes loos: mida tegid, kuhu tähelepanu läks ja mida numbrid ei näita.'),el('span','tag',demo?'Väljamõeldud näidis':data.sources.length+' '+(data.sources.length===1?'allikas':'allikat')));
+ hero.append(copy,$('art').content.cloneNode(true));main.append(hero);
+ data.sources.forEach((s,i)=>{
+  const slide=box('source v'+i%4,s.label);slide.append(label('Allikas '+String(i+1).padStart(2,'0')),el('h2',null,s.label));addScope(s,slide);
+  if(s.metrics.length){const grid=el('div','metrics');for(const m of s.metrics){const v=value(m.value),cell=el('div','metric');cell.append(el('p','value'+(String(v).length>12?' long':''),v),el('p','mlabel',m.label));grid.append(cell);}slide.append(grid);}
+  else slide.append(el('p','caption','Selle allika mõõdikuid failis ei olnud.'));
+  if(s.series.length){
+   const series=el('div','series');series.append(el('h3',null,'Jaotus'));
+   const graph=s.series.every(o=>o.value>=0);const max=Math.max(1,...s.series.map(o=>o.value));
+   for(const v of s.series){const row=el('div','series-row');const track=el('div',graph?'track':null);track.setAttribute('aria-hidden','true');if(graph){const b=el('div','bar');b.style.width=(v.value/max*100)+'%';track.append(b)}row.append(el('span',null,v.label),track,el('span','series-val',value(v.value)));series.append(row);}
+   series.append(el('p','caption','Võrdle väärtusi ainult siis, kui ühik ja arvestusviis on samad.'));slide.append(series);
+  }
+  if(s.notes.length){const notes=el('div','notes');notes.append(el('strong',null,'Märkused ja lüngad'),list(s.notes));slide.append(notes)}
+  main.append(slide);
+ });
+ if(data.profile&&(data.profile.headline||data.profile.summary||data.profile.strengths.length||data.profile.learning.length||data.profile.next.length)){
+  const p=data.profile, card=box('profile','Tööprofiil');card.append(label('Tõlgendus · mitte mõõdik'),el('h2',null,p.headline||'Tööprofiil'));if(p.summary)card.append(el('p',null,p.summary));
+  const grid=el('div','profile-grid');for(const [title,entries] of [['Tugevused',p.strengths],['Õppimiskohad',p.learning],['Järgmine samm',p.next]]){if(!entries.length)continue;const section=el('section','profile-sub');section.append(el('h3',null,title),list(entries));grid.append(section)}if(grid.children.length)card.append(grid);main.append(card);
+ }
+ const audit=box('audit','Andmete päritolu ja piirangud');audit.append(label('Kontrollkaart'),el('h2',null,'Mida andmed katavad'));
+ const rows=el('ul','audit-rows');for(const s of data.sources){const li=el('li');li.append(el('strong',null,s.label));addScope(s,li);rows.append(li)}audit.append(rows,el('p',null,'Allikate arve ei liideta. Ühe töö jälg võib olla mitmes süsteemis ning puuduv väärtus ei ole null. Vaade kuvab sisendfaili andmed; see ei kinnita nende õigsust.'));main.append(audit);
+ slides=[...main.children];for(let i=0;i<slides.length;i++){const b=el('button',null,String(i+1));b.type='button';b.setAttribute('aria-label','Kaart '+(i+1)+': '+slides[i].getAttribute('aria-label'));b.addEventListener('click',()=>show(i,true));$('rail').append(b);dots.push(b)}
+ show(0,false);
+}
+function show(index,focus){page=Math.max(0,Math.min(slides.length-1,index));slides.forEach((n,i)=>{n.hidden=i!==page;n.classList.toggle('active',i===page);if(i===page)dots[i].setAttribute('aria-current','true');else dots[i].removeAttribute('aria-current')});$('prev').disabled=page===0;$('next').disabled=page===slides.length-1;$('counter').textContent=(page+1)+' / '+slides.length+' · '+slides[page].getAttribute('aria-label');if(focus){$('main').focus({preventScroll:true});$('main').scrollIntoView({block:'start'});}}
+function status(s,error){$('status').textContent=s;$('status').dataset.error=String(Boolean(error))}
+function demo(){render(normalize(DEMO),true);status('Väljamõeldud näidisandmed. Oma loo vaatamiseks ava JSON-fail.');$('file').value=''}
+$('prev').addEventListener('click',()=>show(page-1,true));$('next').addEventListener('click',()=>show(page+1,true));$('reset').addEventListener('click',demo);$('print').addEventListener('click',()=>window.print());
+window.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.matches?.('input,textarea,select,[contenteditable=true]'))return;let n;if(e.key==='ArrowRight')n=page+1;else if(e.key==='ArrowLeft')n=page-1;else if(e.key==='Home')n=0;else if(e.key==='End')n=slides.length-1;else return;e.preventDefault();show(n,true);});
+$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>2e6)throw new Error('Suurim lubatud faili maht on 2 MB.');let raw;try{raw=JSON.parse((await f.text()).replace(/^\uFEFF/,''))}catch{throw new Error('Fail ei ole loetav JSON. Kontrolli vormingut ja proovi uuesti.')}const d=normalize(raw);render(d);status('Fail avatud: '+f.name);$('main').focus({preventScroll:true})}catch(err){status(err.message+' Eelmine vaade jäi alles.',true)}finally{e.target.value=''}});
+demo();
+</script>
+</body>
+</html>
